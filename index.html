@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guido Conte | Data Analyst</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2e86de;
+      --light-accent: #e8f1fb;
+      --text: #2d2d2d;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+      color: white;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 20px;
+      border: 3px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p.tagline {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-bar a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .contact-bar a:hover { color: white; }
+
+    /* NAV */
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 14px 18px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    section { margin-bottom: 56px; }
+
+    h2.section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--light-accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SOBRE MÍ */
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      box-shadow: 0 4px 16px rgba(46,134,222,0.12);
+      transform: translateY(-2px);
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .skill-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .skill-info p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* PROYECTOS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+      transform: translateY(-3px);
+    }
+
+    .project-header {
+      padding: 20px 20px 0;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: var(--light-accent);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0 20px 16px;
+      line-height: 1.6;
+    }
+
+    .project-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tech-badge {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* SERVICIOS */
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .service-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .service-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .service-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* CONTACTO */
+    .contact-section {
+      background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .contact-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-section p {
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.7rem; }
+      .contact-bar { gap: 14px; }
+      .contact-section { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="avatar">
+      <img src="data:image/jpeg;base64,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" alt="Guido Conte" onerror="this.parentElement.innerHTML='👨‍💻'" />
+    </div>
+    <h1>Guido Conte</h1>
+    <p class="tagline">Data Analyst · Python · SQL · Finanzas &amp; Visualización de Datos</p>
+    <p style="opacity:0.7; font-size:0.9rem; margin-top:4px;">📍 Argentina · Scanntech Uruguay</p>
+    <div class="contact-bar">
+      <a href="mailto:conteguido07@gmail.com">✉️ conteguido07@gmail.com</a>
+      <a href="https://www.linkedin.com/in/guido-conte-924896128/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/guido-conte" target="_blank">💻 GitHub</a>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <h2 class="section-title">🧑 Sobre mí</h2>
+      <p class="about-text">
+        Soy <strong>Licenciado en Administración</strong> (Universidad Abierta Interamericana) con
+        <strong>6 años de experiencia</strong> como Data Analyst, actualmente en <strong>Scanntech Uruguay</strong>.
+        Me especializo en transformar datos en decisiones accionables a través de análisis, dashboards y reportes claros.
+        Trabajo con <strong>Python, SQL, Power BI, Tableau y Excel avanzado</strong> para extraer valor de los datos
+        y comunicarlo de forma simple a equipos de negocio y dirección. Mi formación en administración me permite
+        entender el negocio detrás de los números, no solo los datos.
+      </p>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <h2 class="section-title">🛠️ Habilidades</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-info">
+            <h3>Python</h3>
+            <p>Pandas, análisis exploratorio, automatización de procesos y visualizaciones</p>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-info">
+            <h3>SQL</h3>
+            <p>Consultas complejas, joins, subqueries, optimización de queries</p>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <div class="skill-info">
+            <h3>Power BI</h3>
+            <p>Dashboards interactivos, DAX, modelado de datos, reportes ejecutivos</p>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📈</div>
+          <div class="skill-info">
+            <h3>Tableau</h3>
+            <p>Visualizaciones avanzadas, storytelling con datos, filtros dinámicos</p>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📋</div>
+          <div class="skill-info">
+            <h3>Excel Avanzado</h3>
+            <p>Tablas dinámicas, Power Query, fórmulas complejas, automatización</p>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">💰</div>
+          <div class="skill-info">
+            <h3>Finanzas & Negocio</h3>
+            <p>KPIs financieros, análisis de P&L, métricas de gestión y toma de decisiones</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2 class="section-title">📁 Proyectos</h2>
+      <div class="projects-grid">
+
+        <div class="project-card" style="border: 2px solid #2e86de;">
+          <div class="project-header">
+            <span class="project-tag" style="background:#2e86de; color:white;">✅ Proyecto Real</span>
+            <h3>Dashboard de Ventas Retail 2022–2024</h3>
+          </div>
+          <p>Análisis completo de ventas retail sobre 2.400 transacciones: KPIs de ingresos y margen, evolución mensual por año, mix de canal, performance por región y top de productos. Desarrollado con Python para el análisis y Chart.js para la visualización interactiva.</p>
+          <div class="project-footer" style="justify-content:space-between; align-items:center;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">pandas</span>
+              <span class="tech-badge">Chart.js</span>
+              <span class="tech-badge">SQL</span>
+            </div>
+            <a href="#" onclick="showDash(); return false;" style="font-size:0.8rem; color:#2e86de; font-weight:700; text-decoration:none; white-space:nowrap;">Ver dashboard →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag">Análisis · Finanzas</span>
+            <h3>Automatización de Cierre Financiero</h3>
+          </div>
+          <p>Rediseño del proceso de cierre mensual de una empresa de servicios. El reporte de P&L que tardaba 3 días en armarse pasó a generarse automáticamente en menos de 1 hora, con validaciones de datos y alertas de inconsistencias incluidas.</p>
+          <div class="project-footer">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Excel</span>
+            <span class="tech-badge">Power Query</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag">Análisis · Clientes</span>
+            <h3>Segmentación y Análisis de Cartera</h3>
+          </div>
+          <p>Análisis de base de clientes para identificar segmentos de alto valor, clientes en riesgo de abandono y oportunidades de upsell. Entregable: reporte visual con recomendaciones accionables para el equipo de ventas.</p>
+          <div class="project-footer">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">SQL</span>
+            <span class="tech-badge">Tableau</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <h2 class="section-title">💼 Servicios que ofrezco</h2>
+      <div class="services-list">
+        <div class="service-item">
+          <h3>Dashboards a medida</h3>
+          <p>Diseño y desarrollo de dashboards en Power BI o Tableau adaptados a tu negocio, para que veas tus métricas clave de un vistazo.</p>
+        </div>
+        <div class="service-item">
+          <h3>Análisis de datos</h3>
+          <p>Exploración y análisis de tus datos para identificar tendencias, oportunidades o problemas que no son visibles a simple vista.</p>
+        </div>
+        <div class="service-item">
+          <h3>Reportes automatizados</h3>
+          <p>Transformo reportes manuales en procesos automáticos con Excel y SQL, ahorrándote horas de trabajo repetitivo cada semana.</p>
+        </div>
+        <div class="service-item">
+          <h3>Consultoría de datos</h3>
+          <p>Te ayudo a definir qué métricas importan para tu negocio y cómo medirlas correctamente para tomar mejores decisiones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="contact-section">
+        <h2>¿Hablamos?</h2>
+        <p>Si necesitás análisis de datos, dashboards o reportes para tu empresa, escribime y vemos cómo puedo ayudarte.</p>
+        <a href="mailto:conteguido07@gmail.com" class="btn">✉️ Escribime</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Guido Conte · Analista de Datos</p>
+  </footer>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- DASHBOARD OVERLAY                                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+#dash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #f1f5f9;
+  z-index: 9999;
+  overflow-y: auto;
+}
+#dash-overlay.visible { display: block; }
+#dash-back-btn {
+  position: fixed;
+  top: 14px;
+  left: 20px;
+  z-index: 10000;
+  background: white;
+  color: #1e3a5f;
+  border: 2px solid #2e86de;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: background 0.2s;
+}
+#dash-back-btn:hover { background: #eff6ff; }
+#dash-back-btn.visible { display: flex; }
+
+/* Dashboard styles scoped */
+:root {
+      --primary: #1e3a5f; --accent: #2e86de; --green: #10b981;
+      --red: #ef4444; --orange: #f59e0b; --purple: #8b5cf6;
+      --bg: #f1f5f9; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+      color: white; padding: 20px 32px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .header h1 { font-size: 1.3rem; font-weight: 700; }
+    .header p { opacity: 0.75; font-size: 0.82rem; margin-top: 3px; }
+    .header-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 7px 14px; text-align: center; }
+    .badge .bl { font-size: 0.68rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.4px; }
+    .badge .bv { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
+
+    .filters {
+      background: white; border-bottom: 1px solid var(--border);
+      padding: 10px 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    .filter-group { display: flex; align-items: center; gap: 8px; }
+    .filter-group label { font-size: 0.8rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .filter-group select {
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px;
+      font-size: 0.82rem; color: var(--text); background: var(--bg); cursor: pointer; outline: none;
+      transition: border-color 0.2s;
+    }
+    .filter-group select:focus { border-color: var(--accent); }
+    .filter-group select.active { border-color: var(--accent); background: #eff6ff; color: var(--accent); font-weight: 600; }
+
+    .btn-clear {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--red); color: white; border: none; border-radius: 8px;
+      padding: 7px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, opacity 0.2s; white-space: nowrap;
+    }
+    .btn-clear:hover { background: #dc2626; }
+    .btn-clear:disabled { opacity: 0.35; cursor: default; background: var(--muted); }
+
+    .filter-status {
+      margin-left: auto; font-size: 0.77rem; color: var(--muted);
+      background: var(--bg); border-radius: 6px; padding: 4px 10px;
+      border: 1px solid var(--border);
+    }
+    .filter-status.filtered { color: var(--accent); border-color: var(--accent); background: #eff6ff; font-weight: 600; }
+
+    main { max-width: 1400px; margin: 0 auto; padding: 20px 20px 48px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s;
+    }
+    .kpi-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .kpi-label { font-size: 0.73rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin: 6px 0 3px; line-height: 1; }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+    .kpi-delta { font-size: 0.76rem; font-weight: 600; margin-top: 4px; }
+    .kpi-delta.up { color: var(--green); }
+    .kpi-delta.down { color: var(--red); }
+    .kpi-delta.neutral { color: var(--muted); }
+
+    .chart-row { display: grid; gap: 16px; margin-bottom: 16px; }
+    .row-2-1 { grid-template-columns: 2fr 1fr; }
+    .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .row-2 { grid-template-columns: 1fr 1fr; }
+
+    .chart-card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .chart-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+    .chart-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 14px; }
+    .chart-wrap { position: relative; }
+    .chart-wrap.h240 { height: 240px; }
+    .chart-wrap.h260 { height: 260px; }
+    .chart-wrap.h200 { height: 200px; }
+
+    .hbar-list { list-style: none; padding-top: 4px; }
+    .hbar-item { margin-bottom: 12px; }
+    .hbar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .hbar-label span:first-child { color: var(--text); font-weight: 500; }
+    .hbar-label span:last-child { color: var(--muted); font-size: 0.74rem; }
+    .hbar-track { background: var(--bg); border-radius: 4px; height: 7px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+
+    .insights { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .insight {
+      background: var(--card); border-radius: 10px; padding: 14px 16px;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    }
+    .insight.green { border-left-color: var(--green); }
+    .insight.orange { border-left-color: var(--orange); }
+    .insight.purple { border-left-color: var(--purple); }
+    .insight h4 { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .insight p { font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
+
+    .table-card { background: var(--card); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-top: 16px; }
+    .table-card .tc-header { padding: 16px 20px 0; }
+    .table-card .tc-header h3 { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+    .table-card .tc-header p { font-size: 0.74rem; color: var(--muted); margin-top: 2px; padding-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--bg); font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; padding: 9px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 20px; font-size: 0.82rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
+    .pill.high { background: #d1fae5; color: #065f46; }
+    .pill.med { background: #fef3c7; color: #92400e; }
+    .pill.low { background: #fee2e2; color: #991b1b; }
+
+    .dash-footer { text-align: center; padding: 20px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); background: white; margin-top: 24px; }
+    .dash-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .no-data { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 0.85rem; font-style: italic; }
+
+    @media (max-width: 900px) {
+      .row-2-1, .row-3, .row-2 { grid-template-columns: 1fr; }
+      main { padding: 12px; }
+      .filters { padding: 10px 16px; }
+    }
+</style>
+
+<button id="dash-back-btn" onclick="hideDash()">← Volver al portafolio</button>
+
+<div id="dash-overlay">
+<div class="header">
+  <div>
+    <h1>📊 Dashboard de Ventas Retail</h1>
+    <p>Análisis de performance comercial · Período 2022–2024 · Dataset público anonimizado</p>
+  </div>
+  <div class="header-badges">
+    <div class="badge"><div class="bl">Período</div><div class="bv">2022–2024</div></div>
+    <div class="badge"><div class="bl">Órdenes</div><div class="bv">2.400</div></div>
+    <div class="badge"><div class="bl">Analista</div><div class="bv">Guido Conte</div></div>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="filter-group">
+    <label>📅 Año</label>
+    <select id="fYear" onchange="applyFilters()">
+      <option value="all">Todos (2022–2024)</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024">2024</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>🏷️ Categoría</label>
+    <select id="fCat" onchange="applyFilters()">
+      <option value="all">Todas las categorías</option>
+      <option value="Electrónica">Electrónica</option>
+      <option value="Hogar">Hogar</option>
+      <option value="Ropa">Ropa</option>
+      <option value="Alimentos">Alimentos</option>
+    </select>
+  </div>
+  <button class="btn-clear" id="btnClear" onclick="clearFilters()" disabled>✕ Limpiar filtros</button>
+  <span class="filter-status" id="filterStatus">Mostrando todos los datos</span>
+</div>
+
+<main>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Ingresos Totales</div>
+      <div class="kpi-value" id="kIngresos">—</div>
+      <div class="kpi-sub" id="kIngSub">Período seleccionado</div>
+      <div class="kpi-delta" id="kIngDelta"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ganancia Bruta</div>
+      <div class="kpi-value" id="kGanancia">—</div>
+      <div class="kpi-sub">Resultado operativo</div>
+      <div class="kpi-delta" id="kMargenDelta"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Margen Bruto</div>
+      <div class="kpi-value" id="kMargen">—</div>
+      <div class="kpi-sub">Sobre ingresos totales</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Órdenes</div>
+      <div class="kpi-value" id="kOrdenes">—</div>
+      <div class="kpi-sub">Transacciones</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ticket Promedio</div>
+      <div class="kpi-value" id="kTicket">—</div>
+      <div class="kpi-sub">Por transacción</div>
+    </div>
+  </div>
+
+  <div class="chart-row row-2-1">
+    <div class="chart-card">
+      <h3>Evolución Mensual de Ingresos</h3>
+      <div class="chart-sub">Tendencia por mes — permite detectar estacionalidad y picos de demanda</div>
+      <div class="chart-wrap h260"><canvas id="cTrend"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Mix de Canal</h3>
+      <div class="chart-sub">Distribución de ingresos por canal de venta</div>
+      <div class="chart-wrap h260"><canvas id="cCanal"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-row row-3">
+    <div class="chart-card">
+      <h3>Ingresos por Categoría</h3>
+      <div class="chart-sub">Aporte de cada categoría al total</div>
+      <div class="chart-wrap h240"><canvas id="cCat"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Performance por Región</h3>
+      <div class="chart-sub">Ingresos acumulados por zona geográfica</div>
+      <ul class="hbar-list" id="rRegion"></ul>
+    </div>
+    <div class="chart-card">
+      <h3>Margen por Categoría</h3>
+      <div class="chart-sub">% de ganancia sobre ingresos</div>
+      <div class="chart-wrap h240"><canvas id="cMargen"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-row row-2">
+    <div class="chart-card">
+      <h3>Ingresos Anuales Comparados</h3>
+      <div class="chart-sub">Evolución año a año con crecimiento relativo</div>
+      <div class="chart-wrap h240"><canvas id="cAnual"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Top Subcategorías por Ingreso</h3>
+      <div class="chart-sub">Productos con mayor aporte al revenue</div>
+      <div class="chart-wrap h240"><canvas id="cSubcat"></canvas></div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="tc-header">
+      <h3>Resumen por Categoría</h3>
+      <p>Comparativa de ingresos, ganancia, órdenes y margen según filtros activos</p>
+    </div>
+    <table><thead><tr>
+      <th>Categoría</th><th>Ingresos</th><th>Ganancia</th><th>Órdenes</th><th>Margen</th><th>Nivel</th>
+    </tr></thead><tbody id="tBody"></tbody></table>
+  </div>
+
+  <div class="insights">
+    <div class="insight">
+      <h4>🔍 Alta concentración en Electrónica</h4>
+      <p>Electrónica representa el 68% de ingresos pero solo el 21.9% de margen. Diversificar hacia Ropa (48.3% margen) mejoraría la rentabilidad sin perder volumen.</p>
+    </div>
+    <div class="insight green">
+      <h4>✅ Oportunidad: App Móvil</h4>
+      <p>App Móvil representa el 20% del canal digital y creció sostenidamente. Invertir en UX mobile tiene retorno directo en conversiones.</p>
+    </div>
+    <div class="insight orange">
+      <h4>⚠️ Riesgo: Concentración geográfica</h4>
+      <p>Buenos Aires concentra el 46% de las ventas. Una caída de demanda regional impacta directamente en el total del negocio.</p>
+    </div>
+    <div class="insight purple">
+      <h4>💡 Estacionalidad Q4</h4>
+      <p>Se detecta un pico claro en octubre-diciembre. Preparar stock y campañas con anticipación puede capturar 15-20% más de ingresos en ese período.</p>
+    </div>
+  </div>
+</main>
+
+<div class="dash-footer">
+  Proyecto de portafolio · Análisis realizado por <a href="#" onclick="hideDash(); return false;">← Volver al portafolio</a> · Data Analyst · Python + SQL + Chart.js
+  <br><span style="font-size:0.72rem; margin-top:3px; display:block;">Dataset sintético generado con Python (pandas, numpy) — fines demostrativos</span>
+</div>
+
+<script>
+// ── DATOS ────────────────────────────────────────────────────────────────────
+const DB = {"all__all":{"ingresos":156471240,"ganancia":42757595,"ordenes":2400,"ticket":65196,"margen":27.3,"monthly":[10652910,11184195,13329225,13726045,16679215,18205450,17058745,14244475,12346860,12676210,8165265,8202645],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9},{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3},{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3},{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":72321140,"ordenes":1086},{"region":"Córdoba","ingresos":32124625,"ordenes":482},{"region":"Rosario","ingresos":21679640,"ordenes":357},{"region":"Mendoza","ingresos":18166300,"ordenes":280},{"region":"Tucumán","ingresos":12179535,"ordenes":195}],"by_canal":[{"canal":"Online","ingresos":67084955},{"canal":"Tienda Física","ingresos":58602425},{"canal":"App Móvil","ingresos":30783860}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Electrónica":{"ingresos":106510385,"ganancia":23329982,"ordenes":649,"ticket":164115,"margen":21.9,"monthly":[7178675,7932815,9328230,9459115,11614725,12748405,12084280,8974750,8218990,8869420,5117170,4983810],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":50710755,"ordenes":304},{"region":"Córdoba","ingresos":21438140,"ordenes":131},{"region":"Rosario","ingresos":14107930,"ordenes":91},{"region":"Mendoza","ingresos":12343445,"ordenes":74},{"region":"Tucumán","ingresos":7910115,"ordenes":49}],"by_canal":[{"canal":"Online","ingresos":45260995},{"canal":"Tienda Física","ingresos":40344165},{"canal":"App Móvil","ingresos":20905225}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950}]},"all__Ropa":{"ingresos":16834445,"ganancia":8123219,"ordenes":574,"ticket":29328,"margen":48.3,"monthly":[1049030,1303965,1520885,1310035,1688075,2226165,1425895,1517615,1543335,1215890,795125,1238430],"by_cat":[{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3}],"by_region":[{"region":"Buenos Aires","ingresos":8405850,"ordenes":275},{"region":"Córdoba","ingresos":3435210,"ordenes":122},{"region":"Rosario","ingresos":2209860,"ordenes":74},{"region":"Mendoza","ingresos":1652805,"ordenes":64},{"region":"Tucumán","ingresos":1130720,"ordenes":39}],"by_canal":[{"canal":"Online","ingresos":7461995},{"canal":"Tienda Física","ingresos":5944330},{"canal":"App Móvil","ingresos":3428120}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":3770300},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":3439965},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":3257965},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":3193305},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":3172910}]},"all__Hogar":{"ingresos":27594795,"ganancia":9753365,"ordenes":597,"ticket":46222,"margen":35.3,"monthly":[2086370,1714130,2036440,2272110,2856415,2777165,2844610,3198560,2104925,2201210,1879135,1623725],"by_cat":[{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3}],"by_region":[{"region":"Buenos Aires","ingresos":10780075,"ordenes":250},{"region":"Córdoba","ingresos":6140945,"ordenes":113},{"region":"Rosario","ingresos":4488385,"ordenes":100},{"region":"Mendoza","ingresos":3540050,"ordenes":78},{"region":"Tucumán","ingresos":2645340,"ordenes":56}],"by_canal":[{"canal":"Online","ingresos":12161500},{"canal":"Tienda Física","ingresos":10134790},{"canal":"App Móvil","ingresos":5298505}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Alimentos":{"ingresos":5531615,"ganancia":1551029,"ordenes":580,"ticket":9537,"margen":28.0,"monthly":[338835,233285,443670,684785,520000,453715,703960,553550,479610,389690,373835,356680],"by_cat":[{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":2424460,"ordenes":257},{"region":"Córdoba","ingresos":1110330,"ordenes":116},{"region":"Rosario","ingresos":873465,"ordenes":92},{"region":"Mendoza","ingresos":630000,"ordenes":64},{"region":"Tucumán","ingresos":493360,"ordenes":51}],"by_canal":[{"canal":"Online","ingresos":2200465},{"canal":"Tienda Física","ingresos":2179140},{"canal":"App Móvil","ingresos":1152010}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":1270210},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":1092635},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":1072420},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":1072295},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":1024055}]},"2022__all":{"ingresos":54477165,"ganancia":14776685,"ordenes":800,"ticket":68096,"margen":27.1,"monthly":[3702625,3572210,4975885,5073925,5415260,5983540,7230955,4422665,4132165,4323130,2922715,2722090],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0},{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0},{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9},{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":24310800,"ordenes":346},{"region":"Córdoba","ingresos":11655765,"ordenes":175},{"region":"Rosario","ingresos":8330455,"ordenes":117},{"region":"Mendoza","ingresos":6475165,"ordenes":95},{"region":"Tucumán","ingresos":3704980,"ordenes":67}],"by_canal":[{"canal":"Online","ingresos":22657835},{"canal":"Tienda Física","ingresos":19775075},{"canal":"App Móvil","ingresos":12044255}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Electrónica":{"ingresos":38196615,"ganancia":8401897,"ordenes":231,"ticket":165353,"margen":22.0,"monthly":[2400965,2587425,3660145,3970465,3990265,4004930,5819865,2460185,2348775,3346025,2070330,1537240],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0}],"by_region":[{"region":"Buenos Aires","ingresos":17642255,"ordenes":101},{"region":"Córdoba","ingresos":7737365,"ordenes":47},{"region":"Rosario","ingresos":6033045,"ordenes":34},{"region":"Mendoza","ingresos":4511910,"ordenes":30},{"region":"Tucumán","ingresos":2272040,"ordenes":19}],"by_canal":[{"canal":"Online","ingresos":15753760},{"canal":"Tienda Física","ingresos":13878945},{"canal":"App Móvil","ingresos":8563910}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600}]},"2022__Ropa":{"ingresos":5537895,"ganancia":2654415,"ordenes":181,"ticket":30596,"margen":47.9,"monthly":[440375,478325,500645,538710,412040,650070,391125,590645,470710,384845,257595,422810],"by_cat":[{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9}],"by_region":[{"region":"Buenos Aires","ingresos":2398885,"ordenes":72},{"region":"Córdoba","ingresos":1444610,"ordenes":45},{"region":"Rosario","ingresos":718510,"ordenes":28},{"region":"Mendoza","ingresos":616875,"ordenes":25},{"region":"Tucumán","ingresos":359015,"ordenes":11}],"by_canal":[{"canal":"Online","ingresos":2215300},{"canal":"Tienda Física","ingresos":2067675},{"canal":"App Móvil","ingresos":1254920}],"by_subcat":[{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1314790},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1120125},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1059690},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1048565},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":994725}]},"2022__Hogar":{"ingresos":8862055,"ganancia":3191118,"ordenes":184,"ticket":48163,"margen":36.0,"monthly":[758415,453250,626915,312460,880305,1123980,803690,1158785,1149560,479425,461665,653605],"by_cat":[{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0}],"by_region":[{"region":"Buenos Aires","ingresos":3442540,"ordenes":82},{"region":"Córdoba","ingresos":2059170,"ordenes":34},{"region":"Rosario","ingresos":1316580,"ordenes":28},{"region":"Mendoza","ingresos":1143335,"ordenes":20},{"region":"Tucumán","ingresos":900430,"ordenes":20}],"by_canal":[{"canal":"Online","ingresos":3938905},{"canal":"Tienda Física","ingresos":3089545},{"canal":"App Móvil","ingresos":1833605}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Alimentos":{"ingresos":1880600,"ganancia":529255,"ordenes":204,"ticket":9219,"margen":28.1,"monthly":[102870,53210,188180,252290,132650,204560,216275,213050,163120,112835,133125,108435],"by_cat":[{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":827120,"ordenes":91},{"region":"Córdoba","ingresos":414620,"ordenes":49},{"region":"Rosario","ingresos":262320,"ordenes":27},{"region":"Mendoza","ingresos":203045,"ordenes":20},{"region":"Tucumán","ingresos":173495,"ordenes":17}],"by_canal":[{"canal":"Online","ingresos":749870},{"canal":"Tienda Física","ingresos":738910},{"canal":"App Móvil","ingresos":391820}],"by_subcat":[{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":472830},{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":425350},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":399780},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":342060},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":240580}]},"2023__all":{"ingresos":50488225,"ganancia":13882950,"ordenes":800,"ticket":63110,"margen":27.5,"monthly":[4099390,3301110,4115665,4248960,5766095,6087470,4353000,4706160,3865090,4313875,2898875,2732535],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8},{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2},{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2},{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":23423685,"ordenes":378},{"region":"Córdoba","ingresos":9619790,"ordenes":152},{"region":"Rosario","ingresos":6773535,"ordenes":120},{"region":"Mendoza","ingresos":6134470,"ordenes":85},{"region":"Tucumán","ingresos":4536745,"ordenes":65}],"by_canal":[{"canal":"Online","ingresos":22683365},{"canal":"Tienda Física","ingresos":18691940},{"canal":"App Móvil","ingresos":9112920}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Electrónica":{"ingresos":33633225,"ganancia":7347114,"ordenes":203,"ticket":165681,"margen":21.8,"monthly":[2962285,2229350,2757595,3118885,4090315,4141950,2410100,3117065,2631800,2851315,1833985,1488580],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8}],"by_region":[{"region":"Buenos Aires","ingresos":16013860,"ordenes":102},{"region":"Córdoba","ingresos":6021180,"ordenes":36},{"region":"Mendoza","ingresos":4266470,"ordenes":21},{"region":"Rosario","ingresos":4253545,"ordenes":29},{"region":"Tucumán","ingresos":3078170,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":15141330},{"canal":"Tienda Física","ingresos":12675055},{"canal":"App Móvil","ingresos":5816840}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105}]},"2023__Ropa":{"ingresos":5632695,"ganancia":2716482,"ordenes":201,"ticket":28023,"margen":48.2,"monthly":[279405,564825,530755,345985,452820,787525,565105,453650,430845,407065,237975,576740],"by_cat":[{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2}],"by_region":[{"region":"Buenos Aires","ingresos":2919665,"ordenes":102},{"region":"Córdoba","ingresos":1100710,"ordenes":40},{"region":"Rosario","ingresos":615820,"ordenes":21},{"region":"Tucumán","ingresos":516505,"ordenes":16},{"region":"Mendoza","ingresos":479995,"ordenes":22}],"by_canal":[{"canal":"Online","ingresos":2422540},{"canal":"Tienda Física","ingresos":2090965},{"canal":"App Móvil","ingresos":1119190}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1577265},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1051945},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1037300},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1013825},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":952360}]},"2023__Hogar":{"ingresos":9395190,"ganancia":3306474,"ordenes":211,"ticket":44527,"margen":35.2,"monthly":[762915,414515,740810,521395,1000510,1019400,1126095,971980,659085,933330,692060,553095],"by_cat":[{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2}],"by_region":[{"region":"Buenos Aires","ingresos":3635120,"ordenes":88},{"region":"Córdoba","ingresos":2169985,"ordenes":43},{"region":"Rosario","ingresos":1536835,"ordenes":33},{"region":"Mendoza","ingresos":1271235,"ordenes":29},{"region":"Tucumán","ingresos":782015,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":4396600},{"canal":"Tienda Física","ingresos":3242685},{"canal":"App Móvil","ingresos":1755905}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Alimentos":{"ingresos":1827115,"ganancia":512880,"ordenes":185,"ticket":9876,"margen":28.1,"monthly":[94785,92420,86505,262695,222450,138595,251700,163465,143360,122165,134855,114120],"by_cat":[{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":855040,"ordenes":86},{"region":"Rosario","ingresos":367335,"ordenes":37},{"region":"Córdoba","ingresos":327915,"ordenes":33},{"region":"Tucumán","ingresos":160055,"ordenes":16},{"region":"Mendoza","ingresos":116770,"ordenes":13}],"by_canal":[{"canal":"Online","ingresos":722895},{"canal":"Tienda Física","ingresos":683235},{"canal":"App Móvil","ingresos":420985}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":442725},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":437705},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":365540},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":335405},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":245740}]},"2024__all":{"ingresos":51505850,"ganancia":14097961,"ordenes":800,"ticket":64382,"margen":27.4,"monthly":[2850895,4310875,4237675,4403160,5497860,6134440,5474790,5115650,4349605,4039205,2343675,2748020],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9},{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9},{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6},{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":24586655,"ordenes":362},{"region":"Córdoba","ingresos":10849070,"ordenes":155},{"region":"Rosario","ingresos":6575650,"ordenes":120},{"region":"Mendoza","ingresos":5556665,"ordenes":100},{"region":"Tucumán","ingresos":3937810,"ordenes":63}],"by_canal":[{"canal":"Online","ingresos":21743755},{"canal":"Tienda Física","ingresos":20135410},{"canal":"App Móvil","ingresos":9626685}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Electrónica":{"ingresos":34680545,"ganancia":7580970,"ordenes":215,"ticket":161305,"margen":21.9,"monthly":[1815425,3116040,2910490,2369765,3534145,4601525,3854315,3397500,3238415,2672080,1212855,1957990],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":17054640,"ordenes":101},{"region":"Córdoba","ingresos":7679595,"ordenes":48},{"region":"Rosario","ingresos":3821340,"ordenes":28},{"region":"Mendoza","ingresos":3565065,"ordenes":23},{"region":"Tucumán","ingresos":2559905,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":14365905},{"canal":"Tienda Física","ingresos":13790165},{"canal":"App Móvil","ingresos":6524475}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725}]},"2024__Ropa":{"ingresos":5663855,"ganancia":2752323,"ordenes":192,"ticket":29499,"margen":48.6,"monthly":[329250,260815,489485,425340,823215,788570,469665,473320,641780,423980,299555,238880],"by_cat":[{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6}],"by_region":[{"region":"Buenos Aires","ingresos":3087300,"ordenes":101},{"region":"Córdoba","ingresos":889890,"ordenes":37},{"region":"Rosario","ingresos":875530,"ordenes":25},{"region":"Mendoza","ingresos":555935,"ordenes":17},{"region":"Tucumán","ingresos":255200,"ordenes":12}],"by_canal":[{"canal":"Online","ingresos":2824155},{"canal":"Tienda Física","ingresos":1785690},{"canal":"App Móvil","ingresos":1054010}],"by_subcat":[{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1171985},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1146635},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1133345},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1124015},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1087875}]},"2024__Hogar":{"ingresos":9337550,"ganancia":3255773,"ordenes":202,"ticket":46225,"margen":34.9,"monthly":[565040,846365,668715,1438255,975600,633785,914825,1067795,296280,788455,725410,417025],"by_cat":[{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9}],"by_region":[{"region":"Buenos Aires","ingresos":3702415,"ordenes":80},{"region":"Córdoba","ingresos":1911790,"ordenes":36},{"region":"Rosario","ingresos":1634970,"ordenes":39},{"region":"Mendoza","ingresos":1125480,"ordenes":29},{"region":"Tucumán","ingresos":962895,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":3825995},{"canal":"Tienda Física","ingresos":3802560},{"canal":"App Móvil","ingresos":1708995}],"by_subcat":[{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Alimentos":{"ingresos":1823900,"ganancia":508895,"ordenes":191,"ticket":9549,"margen":27.9,"monthly":[141180,87655,168985,169800,164900,110560,235985,177035,173130,154690,105855,134125],"by_cat":[{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":742300,"ordenes":80},{"region":"Córdoba","ingresos":367795,"ordenes":34},{"region":"Mendoza","ingresos":310185,"ordenes":31},{"region":"Rosario","ingresos":243810,"ordenes":28},{"region":"Tucumán","ingresos":159810,"ordenes":18}],"by_canal":[{"canal":"Tienda Física","ingresos":756995},{"canal":"Online","ingresos":727700},{"canal":"App Móvil","ingresos":339205}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":402135},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":394010},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":385035},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":337235},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":305485}]},"anual":{"2022":54477165,"2023":50488225,"2024":51505850}};
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const C = { blue:'#2e86de', green:'#10b981', orange:'#f59e0b', purple:'#8b5cf6', teal:'#06b6d4', indigo:'#6366f1', pink:'#ec4899', red:'#ef4444' };
+const CAT_C = { 'Electrónica': C.blue, 'Hogar': C.teal, 'Ropa': C.purple, 'Alimentos': C.orange };
+
+function fmt(n) {
+  if (n >= 1e9) return '$' + (n/1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
+  return '$' + n.toFixed(0);
+}
+function fmtN(n) { return n.toLocaleString('es-AR'); }
+
+// ── CHARTS ────────────────────────────────────────────────────────────────────
+const charts = {};
+const opts = { responsive: true, maintainAspectRatio: false, animation: { duration: 300 } };
+
+function initCharts() {
+  // Trend
+  charts.trend = new Chart(document.getElementById('cTrend'), {
+    type: 'line',
+    data: { labels: MONTHS, datasets: [] },
+    options: { ...opts, plugins: { legend: { position:'top', labels:{ boxWidth:12, font:{size:10} } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw)}` } } },
+      scales: { y: { ticks:{callback:v=>fmt(v),font:{size:10}}, grid:{color:'#f1f5f9'} }, x: { ticks:{font:{size:10}}, grid:{display:false} } } }
+  });
+  // Canal (donut)
+  charts.canal = new Chart(document.getElementById('cCanal'), {
+    type: 'doughnut',
+    data: { labels: [], datasets: [{ data: [], backgroundColor: [C.blue, C.teal, C.purple], borderWidth:0, hoverOffset:6 }] },
+    options: { ...opts, cutout:'62%', plugins: { legend:{ position:'bottom', labels:{ boxWidth:12, font:{size:10}, padding:14 } }, tooltip:{ callbacks:{ label: c => ` ${c.label}: ${fmt(c.raw)}` } } } }
+  });
+  // Categoría bar
+  charts.cat = new Chart(document.getElementById('cCat'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
+  });
+  // Margen bar
+  charts.margen = new Chart(document.getElementById('cMargen'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Margen %', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw}%`}} },
+      scales: { y:{ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f1f5f9'},max:60}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
+  });
+  // Anual bar
+  charts.anual = new Chart(document.getElementById('cAnual'), {
+    type: 'bar',
+    data: { labels: ['2022','2023','2024'], datasets: [{ label:'Ingresos', data:[], backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
+  });
+  // Subcat horizontal bar
+  charts.subcat = new Chart(document.getElementById('cSubcat'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:4, borderSkipped:false }] },
+    options: { ...opts, indexAxis:'y', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { x:{ticks:{callback:v=>fmt(v),font:{size:9}},grid:{color:'#f1f5f9'}}, y:{ticks:{font:{size:9}},grid:{display:false}} } }
+  });
+}
+
+function updateChart(ch, data) {
+  Object.assign(ch.data, data);
+  ch.update();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(d, year, cat) {
+  // KPIs
+  document.getElementById('kIngresos').textContent = fmt(d.ingresos);
+  document.getElementById('kGanancia').textContent = fmt(d.ganancia);
+  document.getElementById('kMargen').textContent = d.margen + '%';
+  document.getElementById('kOrdenes').textContent = fmtN(d.ordenes);
+  document.getElementById('kTicket').textContent = fmt(d.ticket);
+
+  // Delta vs año anterior (only when a single year is selected)
+  const deltaEl = document.getElementById('kIngDelta');
+  const margenDeltaEl = document.getElementById('kMargenDelta');
+  if (year !== 'all') {
+    const prev = year == 2023 ? '2022' : year == 2024 ? '2023' : null;
+    if (prev) {
+      const prevKey = `${prev}__${cat}`;
+      const prevD = DB[prevKey];
+      if (prevD) {
+        const pct = ((d.ingresos - prevD.ingresos) / prevD.ingresos * 100).toFixed(1);
+        const up = pct >= 0;
+        deltaEl.textContent = (up ? '↑ +' : '↓ ') + pct + '% vs ' + prev;
+        deltaEl.className = 'kpi-delta ' + (up ? 'up' : 'down');
+        margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+        margenDeltaEl.className = 'kpi-delta neutral';
+      }
+    } else {
+      deltaEl.textContent = 'Año base';
+      deltaEl.className = 'kpi-delta neutral';
+      margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+      margenDeltaEl.className = 'kpi-delta neutral';
+    }
+  } else {
+    deltaEl.textContent = '2022–2024 acumulado';
+    deltaEl.className = 'kpi-delta neutral';
+    margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+    margenDeltaEl.className = 'kpi-delta neutral';
+  }
+
+  // Trend chart
+  if (year === 'all') {
+    updateChart(charts.trend, {
+      labels: MONTHS,
+      datasets: [
+        { label:'2022', data: DB['2022__'+cat].monthly, borderColor:C.indigo, backgroundColor:'rgba(99,102,241,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
+        { label:'2023', data: DB['2023__'+cat].monthly, borderColor:C.orange, backgroundColor:'rgba(245,158,11,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
+        { label:'2024', data: DB['2024__'+cat].monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.08)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:3 },
+      ]
+    });
+  } else {
+    updateChart(charts.trend, {
+      labels: MONTHS,
+      datasets: [{ label: year, data: d.monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.1)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:4 }]
+    });
+  }
+
+  // Canal donut
+  updateChart(charts.canal, {
+    labels: d.by_canal.map(x => x.canal),
+    datasets: [{ data: d.by_canal.map(x => x.ingresos), backgroundColor: [C.blue,C.teal,C.purple], borderWidth:0, hoverOffset:6 }]
+  });
+
+  // Cat bar
+  updateChart(charts.cat, {
+    labels: d.by_cat.map(x => x.categoria),
+    datasets: [{ label:'Ingresos', data: d.by_cat.map(x=>x.ingresos), backgroundColor: d.by_cat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:6, borderSkipped:false }]
+  });
+
+  // Margen bar
+  updateChart(charts.margen, {
+    labels: d.by_cat.map(x => x.categoria),
+    datasets: [{ label:'Margen %', data: d.by_cat.map(x=>x.margen), backgroundColor: d.by_cat.map(x => x.margen>=45?C.green:x.margen>=30?C.orange:C.blue), borderRadius:6, borderSkipped:false }]
+  });
+
+  // Anual
+  const anualData = cat === 'all'
+    ? [DB.anual['2022'], DB.anual['2023'], DB.anual['2024']]
+    : [DB['2022__'+cat].ingresos, DB['2023__'+cat].ingresos, DB['2024__'+cat].ingresos];
+  updateChart(charts.anual, {
+    labels: ['2022','2023','2024'],
+    datasets: [{ label:'Ingresos', data: anualData, backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }]
+  });
+
+  // Subcat horizontal
+  updateChart(charts.subcat, {
+    labels: d.by_subcat.map(x => x.subcategoria),
+    datasets: [{ label:'Ingresos', data: d.by_subcat.map(x=>x.ingresos), backgroundColor: d.by_subcat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:4, borderSkipped:false }]
+  });
+
+  // Region bars
+  const maxR = d.by_region[0]?.ingresos || 1;
+  const rColors = [C.blue,C.teal,C.purple,C.orange,C.green];
+  document.getElementById('rRegion').innerHTML = d.by_region.map((r,i) => `
+    <li class="hbar-item">
+      <div class="hbar-label"><span>${r.region}</span><span>${fmt(r.ingresos)} · ${fmtN(r.ordenes)} órd.</span></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${(r.ingresos/maxR*100).toFixed(1)}%;background:${rColors[i]}"></div></div>
+    </li>`).join('');
+
+  // Table
+  document.getElementById('tBody').innerHTML = d.by_cat.map(r => {
+    const lvl = r.margen >= 45 ? 'high' : r.margen >= 28 ? 'med' : 'low';
+    const lbl = r.margen >= 45 ? 'Alto' : r.margen >= 28 ? 'Medio' : 'Bajo';
+    return `<tr>
+      <td><strong>${r.categoria}</strong></td>
+      <td>${fmt(r.ingresos)}</td><td>${fmt(r.ganancia)}</td>
+      <td>${fmtN(r.ordenes)}</td><td>${r.margen}%</td>
+      <td><span class="pill ${lvl}">${lbl}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── FILTERS ───────────────────────────────────────────────────────────────────
+function applyFilters() {
+  const year = document.getElementById('fYear').value;
+  const cat  = document.getElementById('fCat').value;
+  const isFiltered = year !== 'all' || cat !== 'all';
+
+  // Style selects
+  document.getElementById('fYear').className = 'filter-group select' + (year !== 'all' ? ' active' : '');
+  document.getElementById('fCat').className  = 'filter-group select' + (cat  !== 'all' ? ' active' : '');
+
+  // Clear button
+  document.getElementById('btnClear').disabled = !isFiltered;
+
+  // Status label
+  const status = document.getElementById('filterStatus');
+  if (isFiltered) {
+    const parts = [];
+    if (year !== 'all') parts.push(year);
+    if (cat  !== 'all') parts.push(cat);
+    status.textContent = '🔍 Filtrado: ' + parts.join(' · ');
+    status.className = 'filter-status filtered';
+  } else {
+    status.textContent = 'Mostrando todos los datos';
+    status.className = 'filter-status';
+  }
+
+  const key = `${year}__${cat}`;
+  const d = DB[key];
+  if (d) render(d, year, cat);
+}
+
+function clearFilters() {
+  document.getElementById('fYear').value = 'all';
+  document.getElementById('fCat').value  = 'all';
+  applyFilters();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initCharts();
+  applyFilters();
+});
+</script>
+</div>
+
+<script>
+function showDash() {
+  document.getElementById('dash-overlay').classList.add('visible');
+  document.getElementById('dash-back-btn').classList.add('visible');
+  document.body.style.overflow = 'hidden';
+  // scroll dash to top
+  document.getElementById('dash-overlay').scrollTop = 0;
+  // init charts if first time
+  if (!window.__dashInited) {
+    window.__dashInited = true;
+    setTimeout(() => {
+      if (typeof initCharts === 'function') {
+        initCharts();
+        applyFilters();
+      }
+    }, 50);
+  }
+}
+
+function hideDash() {
+  document.getElementById('dash-overlay').classList.remove('visible');
+  document.getElementById('dash-back-btn').classList.remove('visible');
+  document.body.style.overflow = '';
+}
+
+// Dashboard JS
+// ── DATOS ────────────────────────────────────────────────────────────────────
+const DB = {"all__all":{"ingresos":156471240,"ganancia":42757595,"ordenes":2400,"ticket":65196,"margen":27.3,"monthly":[10652910,11184195,13329225,13726045,16679215,18205450,17058745,14244475,12346860,12676210,8165265,8202645],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9},{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3},{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3},{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":72321140,"ordenes":1086},{"region":"Córdoba","ingresos":32124625,"ordenes":482},{"region":"Rosario","ingresos":21679640,"ordenes":357},{"region":"Mendoza","ingresos":18166300,"ordenes":280},{"region":"Tucumán","ingresos":12179535,"ordenes":195}],"by_canal":[{"canal":"Online","ingresos":67084955},{"canal":"Tienda Física","ingresos":58602425},{"canal":"App Móvil","ingresos":30783860}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Electrónica":{"ingresos":106510385,"ganancia":23329982,"ordenes":649,"ticket":164115,"margen":21.9,"monthly":[7178675,7932815,9328230,9459115,11614725,12748405,12084280,8974750,8218990,8869420,5117170,4983810],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":50710755,"ordenes":304},{"region":"Córdoba","ingresos":21438140,"ordenes":131},{"region":"Rosario","ingresos":14107930,"ordenes":91},{"region":"Mendoza","ingresos":12343445,"ordenes":74},{"region":"Tucumán","ingresos":7910115,"ordenes":49}],"by_canal":[{"canal":"Online","ingresos":45260995},{"canal":"Tienda Física","ingresos":40344165},{"canal":"App Móvil","ingresos":20905225}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950}]},"all__Ropa":{"ingresos":16834445,"ganancia":8123219,"ordenes":574,"ticket":29328,"margen":48.3,"monthly":[1049030,1303965,1520885,1310035,1688075,2226165,1425895,1517615,1543335,1215890,795125,1238430],"by_cat":[{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3}],"by_region":[{"region":"Buenos Aires","ingresos":8405850,"ordenes":275},{"region":"Córdoba","ingresos":3435210,"ordenes":122},{"region":"Rosario","ingresos":2209860,"ordenes":74},{"region":"Mendoza","ingresos":1652805,"ordenes":64},{"region":"Tucumán","ingresos":1130720,"ordenes":39}],"by_canal":[{"canal":"Online","ingresos":7461995},{"canal":"Tienda Física","ingresos":5944330},{"canal":"App Móvil","ingresos":3428120}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":3770300},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":3439965},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":3257965},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":3193305},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":3172910}]},"all__Hogar":{"ingresos":27594795,"ganancia":9753365,"ordenes":597,"ticket":46222,"margen":35.3,"monthly":[2086370,1714130,2036440,2272110,2856415,2777165,2844610,3198560,2104925,2201210,1879135,1623725],"by_cat":[{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3}],"by_region":[{"region":"Buenos Aires","ingresos":10780075,"ordenes":250},{"region":"Córdoba","ingresos":6140945,"ordenes":113},{"region":"Rosario","ingresos":4488385,"ordenes":100},{"region":"Mendoza","ingresos":3540050,"ordenes":78},{"region":"Tucumán","ingresos":2645340,"ordenes":56}],"by_canal":[{"canal":"Online","ingresos":12161500},{"canal":"Tienda Física","ingresos":10134790},{"canal":"App Móvil","ingresos":5298505}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Alimentos":{"ingresos":5531615,"ganancia":1551029,"ordenes":580,"ticket":9537,"margen":28.0,"monthly":[338835,233285,443670,684785,520000,453715,703960,553550,479610,389690,373835,356680],"by_cat":[{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":2424460,"ordenes":257},{"region":"Córdoba","ingresos":1110330,"ordenes":116},{"region":"Rosario","ingresos":873465,"ordenes":92},{"region":"Mendoza","ingresos":630000,"ordenes":64},{"region":"Tucumán","ingresos":493360,"ordenes":51}],"by_canal":[{"canal":"Online","ingresos":2200465},{"canal":"Tienda Física","ingresos":2179140},{"canal":"App Móvil","ingresos":1152010}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":1270210},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":1092635},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":1072420},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":1072295},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":1024055}]},"2022__all":{"ingresos":54477165,"ganancia":14776685,"ordenes":800,"ticket":68096,"margen":27.1,"monthly":[3702625,3572210,4975885,5073925,5415260,5983540,7230955,4422665,4132165,4323130,2922715,2722090],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0},{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0},{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9},{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":24310800,"ordenes":346},{"region":"Córdoba","ingresos":11655765,"ordenes":175},{"region":"Rosario","ingresos":8330455,"ordenes":117},{"region":"Mendoza","ingresos":6475165,"ordenes":95},{"region":"Tucumán","ingresos":3704980,"ordenes":67}],"by_canal":[{"canal":"Online","ingresos":22657835},{"canal":"Tienda Física","ingresos":19775075},{"canal":"App Móvil","ingresos":12044255}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Electrónica":{"ingresos":38196615,"ganancia":8401897,"ordenes":231,"ticket":165353,"margen":22.0,"monthly":[2400965,2587425,3660145,3970465,3990265,4004930,5819865,2460185,2348775,3346025,2070330,1537240],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0}],"by_region":[{"region":"Buenos Aires","ingresos":17642255,"ordenes":101},{"region":"Córdoba","ingresos":7737365,"ordenes":47},{"region":"Rosario","ingresos":6033045,"ordenes":34},{"region":"Mendoza","ingresos":4511910,"ordenes":30},{"region":"Tucumán","ingresos":2272040,"ordenes":19}],"by_canal":[{"canal":"Online","ingresos":15753760},{"canal":"Tienda Física","ingresos":13878945},{"canal":"App Móvil","ingresos":8563910}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600}]},"2022__Ropa":{"ingresos":5537895,"ganancia":2654415,"ordenes":181,"ticket":30596,"margen":47.9,"monthly":[440375,478325,500645,538710,412040,650070,391125,590645,470710,384845,257595,422810],"by_cat":[{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9}],"by_region":[{"region":"Buenos Aires","ingresos":2398885,"ordenes":72},{"region":"Córdoba","ingresos":1444610,"ordenes":45},{"region":"Rosario","ingresos":718510,"ordenes":28},{"region":"Mendoza","ingresos":616875,"ordenes":25},{"region":"Tucumán","ingresos":359015,"ordenes":11}],"by_canal":[{"canal":"Online","ingresos":2215300},{"canal":"Tienda Física","ingresos":2067675},{"canal":"App Móvil","ingresos":1254920}],"by_subcat":[{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1314790},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1120125},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1059690},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1048565},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":994725}]},"2022__Hogar":{"ingresos":8862055,"ganancia":3191118,"ordenes":184,"ticket":48163,"margen":36.0,"monthly":[758415,453250,626915,312460,880305,1123980,803690,1158785,1149560,479425,461665,653605],"by_cat":[{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0}],"by_region":[{"region":"Buenos Aires","ingresos":3442540,"ordenes":82},{"region":"Córdoba","ingresos":2059170,"ordenes":34},{"region":"Rosario","ingresos":1316580,"ordenes":28},{"region":"Mendoza","ingresos":1143335,"ordenes":20},{"region":"Tucumán","ingresos":900430,"ordenes":20}],"by_canal":[{"canal":"Online","ingresos":3938905},{"canal":"Tienda Física","ingresos":3089545},{"canal":"App Móvil","ingresos":1833605}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Alimentos":{"ingresos":1880600,"ganancia":529255,"ordenes":204,"ticket":9219,"margen":28.1,"monthly":[102870,53210,188180,252290,132650,204560,216275,213050,163120,112835,133125,108435],"by_cat":[{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":827120,"ordenes":91},{"region":"Córdoba","ingresos":414620,"ordenes":49},{"region":"Rosario","ingresos":262320,"ordenes":27},{"region":"Mendoza","ingresos":203045,"ordenes":20},{"region":"Tucumán","ingresos":173495,"ordenes":17}],"by_canal":[{"canal":"Online","ingresos":749870},{"canal":"Tienda Física","ingresos":738910},{"canal":"App Móvil","ingresos":391820}],"by_subcat":[{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":472830},{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":425350},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":399780},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":342060},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":240580}]},"2023__all":{"ingresos":50488225,"ganancia":13882950,"ordenes":800,"ticket":63110,"margen":27.5,"monthly":[4099390,3301110,4115665,4248960,5766095,6087470,4353000,4706160,3865090,4313875,2898875,2732535],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8},{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2},{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2},{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":23423685,"ordenes":378},{"region":"Córdoba","ingresos":9619790,"ordenes":152},{"region":"Rosario","ingresos":6773535,"ordenes":120},{"region":"Mendoza","ingresos":6134470,"ordenes":85},{"region":"Tucumán","ingresos":4536745,"ordenes":65}],"by_canal":[{"canal":"Online","ingresos":22683365},{"canal":"Tienda Física","ingresos":18691940},{"canal":"App Móvil","ingresos":9112920}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Electrónica":{"ingresos":33633225,"ganancia":7347114,"ordenes":203,"ticket":165681,"margen":21.8,"monthly":[2962285,2229350,2757595,3118885,4090315,4141950,2410100,3117065,2631800,2851315,1833985,1488580],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8}],"by_region":[{"region":"Buenos Aires","ingresos":16013860,"ordenes":102},{"region":"Córdoba","ingresos":6021180,"ordenes":36},{"region":"Mendoza","ingresos":4266470,"ordenes":21},{"region":"Rosario","ingresos":4253545,"ordenes":29},{"region":"Tucumán","ingresos":3078170,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":15141330},{"canal":"Tienda Física","ingresos":12675055},{"canal":"App Móvil","ingresos":5816840}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105}]},"2023__Ropa":{"ingresos":5632695,"ganancia":2716482,"ordenes":201,"ticket":28023,"margen":48.2,"monthly":[279405,564825,530755,345985,452820,787525,565105,453650,430845,407065,237975,576740],"by_cat":[{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2}],"by_region":[{"region":"Buenos Aires","ingresos":2919665,"ordenes":102},{"region":"Córdoba","ingresos":1100710,"ordenes":40},{"region":"Rosario","ingresos":615820,"ordenes":21},{"region":"Tucumán","ingresos":516505,"ordenes":16},{"region":"Mendoza","ingresos":479995,"ordenes":22}],"by_canal":[{"canal":"Online","ingresos":2422540},{"canal":"Tienda Física","ingresos":2090965},{"canal":"App Móvil","ingresos":1119190}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1577265},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1051945},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1037300},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1013825},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":952360}]},"2023__Hogar":{"ingresos":9395190,"ganancia":3306474,"ordenes":211,"ticket":44527,"margen":35.2,"monthly":[762915,414515,740810,521395,1000510,1019400,1126095,971980,659085,933330,692060,553095],"by_cat":[{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2}],"by_region":[{"region":"Buenos Aires","ingresos":3635120,"ordenes":88},{"region":"Córdoba","ingresos":2169985,"ordenes":43},{"region":"Rosario","ingresos":1536835,"ordenes":33},{"region":"Mendoza","ingresos":1271235,"ordenes":29},{"region":"Tucumán","ingresos":782015,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":4396600},{"canal":"Tienda Física","ingresos":3242685},{"canal":"App Móvil","ingresos":1755905}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Alimentos":{"ingresos":1827115,"ganancia":512880,"ordenes":185,"ticket":9876,"margen":28.1,"monthly":[94785,92420,86505,262695,222450,138595,251700,163465,143360,122165,134855,114120],"by_cat":[{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":855040,"ordenes":86},{"region":"Rosario","ingresos":367335,"ordenes":37},{"region":"Córdoba","ingresos":327915,"ordenes":33},{"region":"Tucumán","ingresos":160055,"ordenes":16},{"region":"Mendoza","ingresos":116770,"ordenes":13}],"by_canal":[{"canal":"Online","ingresos":722895},{"canal":"Tienda Física","ingresos":683235},{"canal":"App Móvil","ingresos":420985}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":442725},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":437705},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":365540},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":335405},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":245740}]},"2024__all":{"ingresos":51505850,"ganancia":14097961,"ordenes":800,"ticket":64382,"margen":27.4,"monthly":[2850895,4310875,4237675,4403160,5497860,6134440,5474790,5115650,4349605,4039205,2343675,2748020],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9},{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9},{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6},{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":24586655,"ordenes":362},{"region":"Córdoba","ingresos":10849070,"ordenes":155},{"region":"Rosario","ingresos":6575650,"ordenes":120},{"region":"Mendoza","ingresos":5556665,"ordenes":100},{"region":"Tucumán","ingresos":3937810,"ordenes":63}],"by_canal":[{"canal":"Online","ingresos":21743755},{"canal":"Tienda Física","ingresos":20135410},{"canal":"App Móvil","ingresos":9626685}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Electrónica":{"ingresos":34680545,"ganancia":7580970,"ordenes":215,"ticket":161305,"margen":21.9,"monthly":[1815425,3116040,2910490,2369765,3534145,4601525,3854315,3397500,3238415,2672080,1212855,1957990],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":17054640,"ordenes":101},{"region":"Córdoba","ingresos":7679595,"ordenes":48},{"region":"Rosario","ingresos":3821340,"ordenes":28},{"region":"Mendoza","ingresos":3565065,"ordenes":23},{"region":"Tucumán","ingresos":2559905,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":14365905},{"canal":"Tienda Física","ingresos":13790165},{"canal":"App Móvil","ingresos":6524475}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725}]},"2024__Ropa":{"ingresos":5663855,"ganancia":2752323,"ordenes":192,"ticket":29499,"margen":48.6,"monthly":[329250,260815,489485,425340,823215,788570,469665,473320,641780,423980,299555,238880],"by_cat":[{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6}],"by_region":[{"region":"Buenos Aires","ingresos":3087300,"ordenes":101},{"region":"Córdoba","ingresos":889890,"ordenes":37},{"region":"Rosario","ingresos":875530,"ordenes":25},{"region":"Mendoza","ingresos":555935,"ordenes":17},{"region":"Tucumán","ingresos":255200,"ordenes":12}],"by_canal":[{"canal":"Online","ingresos":2824155},{"canal":"Tienda Física","ingresos":1785690},{"canal":"App Móvil","ingresos":1054010}],"by_subcat":[{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1171985},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1146635},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1133345},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1124015},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1087875}]},"2024__Hogar":{"ingresos":9337550,"ganancia":3255773,"ordenes":202,"ticket":46225,"margen":34.9,"monthly":[565040,846365,668715,1438255,975600,633785,914825,1067795,296280,788455,725410,417025],"by_cat":[{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9}],"by_region":[{"region":"Buenos Aires","ingresos":3702415,"ordenes":80},{"region":"Córdoba","ingresos":1911790,"ordenes":36},{"region":"Rosario","ingresos":1634970,"ordenes":39},{"region":"Mendoza","ingresos":1125480,"ordenes":29},{"region":"Tucumán","ingresos":962895,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":3825995},{"canal":"Tienda Física","ingresos":3802560},{"canal":"App Móvil","ingresos":1708995}],"by_subcat":[{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Alimentos":{"ingresos":1823900,"ganancia":508895,"ordenes":191,"ticket":9549,"margen":27.9,"monthly":[141180,87655,168985,169800,164900,110560,235985,177035,173130,154690,105855,134125],"by_cat":[{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":742300,"ordenes":80},{"region":"Córdoba","ingresos":367795,"ordenes":34},{"region":"Mendoza","ingresos":310185,"ordenes":31},{"region":"Rosario","ingresos":243810,"ordenes":28},{"region":"Tucumán","ingresos":159810,"ordenes":18}],"by_canal":[{"canal":"Tienda Física","ingresos":756995},{"canal":"Online","ingresos":727700},{"canal":"App Móvil","ingresos":339205}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":402135},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":394010},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":385035},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":337235},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":305485}]},"anual":{"2022":54477165,"2023":50488225,"2024":51505850}};
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const C = { blue:'#2e86de', green:'#10b981', orange:'#f59e0b', purple:'#8b5cf6', teal:'#06b6d4', indigo:'#6366f1', pink:'#ec4899', red:'#ef4444' };
+const CAT_C = { 'Electrónica': C.blue, 'Hogar': C.teal, 'Ropa': C.purple, 'Alimentos': C.orange };
+
+function fmt(n) {
+  if (n >= 1e9) return '$' + (n/1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
+  return '$' + n.toFixed(0);
+}
+function fmtN(n) { return n.toLocaleString('es-AR'); }
+
+// ── CHARTS ────────────────────────────────────────────────────────────────────
+const charts = {};
+const opts = { responsive: true, maintainAspectRatio: false, animation: { duration: 300 } };
+
+function initCharts() {
+  // Trend
+  charts.trend = new Chart(document.getElementById('cTrend'), {
+    type: 'line',
+    data: { labels: MONTHS, datasets: [] },
+    options: { ...opts, plugins: { legend: { position:'top', labels:{ boxWidth:12, font:{size:10} } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw)}` } } },
+      scales: { y: { ticks:{callback:v=>fmt(v),font:{size:10}}, grid:{color:'#f1f5f9'} }, x: { ticks:{font:{size:10}}, grid:{display:false} } } }
+  });
+  // Canal (donut)
+  charts.canal = new Chart(document.getElementById('cCanal'), {
+    type: 'doughnut',
+    data: { labels: [], datasets: [{ data: [], backgroundColor: [C.blue, C.teal, C.purple], borderWidth:0, hoverOffset:6 }] },
+    options: { ...opts, cutout:'62%', plugins: { legend:{ position:'bottom', labels:{ boxWidth:12, font:{size:10}, padding:14 } }, tooltip:{ callbacks:{ label: c => ` ${c.label}: ${fmt(c.raw)}` } } } }
+  });
+  // Categoría bar
+  charts.cat = new Chart(document.getElementById('cCat'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
+  });
+  // Margen bar
+  charts.margen = new Chart(document.getElementById('cMargen'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Margen %', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw}%`}} },
+      scales: { y:{ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f1f5f9'},max:60}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
+  });
+  // Anual bar
+  charts.anual = new Chart(document.getElementById('cAnual'), {
+    type: 'bar',
+    data: { labels: ['2022','2023','2024'], datasets: [{ label:'Ingresos', data:[], backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }] },
+    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
+  });
+  // Subcat horizontal bar
+  charts.subcat = new Chart(document.getElementById('cSubcat'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:4, borderSkipped:false }] },
+    options: { ...opts, indexAxis:'y', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
+      scales: { x:{ticks:{callback:v=>fmt(v),font:{size:9}},grid:{color:'#f1f5f9'}}, y:{ticks:{font:{size:9}},grid:{display:false}} } }
+  });
+}
+
+function updateChart(ch, data) {
+  Object.assign(ch.data, data);
+  ch.update();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(d, year, cat) {
+  // KPIs
+  document.getElementById('kIngresos').textContent = fmt(d.ingresos);
+  document.getElementById('kGanancia').textContent = fmt(d.ganancia);
+  document.getElementById('kMargen').textContent = d.margen + '%';
+  document.getElementById('kOrdenes').textContent = fmtN(d.ordenes);
+  document.getElementById('kTicket').textContent = fmt(d.ticket);
+
+  // Delta vs año anterior (only when a single year is selected)
+  const deltaEl = document.getElementById('kIngDelta');
+  const margenDeltaEl = document.getElementById('kMargenDelta');
+  if (year !== 'all') {
+    const prev = year == 2023 ? '2022' : year == 2024 ? '2023' : null;
+    if (prev) {
+      const prevKey = `${prev}__${cat}`;
+      const prevD = DB[prevKey];
+      if (prevD) {
+        const pct = ((d.ingresos - prevD.ingresos) / prevD.ingresos * 100).toFixed(1);
+        const up = pct >= 0;
+        deltaEl.textContent = (up ? '↑ +' : '↓ ') + pct + '% vs ' + prev;
+        deltaEl.className = 'kpi-delta ' + (up ? 'up' : 'down');
+        margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+        margenDeltaEl.className = 'kpi-delta neutral';
+      }
+    } else {
+      deltaEl.textContent = 'Año base';
+      deltaEl.className = 'kpi-delta neutral';
+      margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+      margenDeltaEl.className = 'kpi-delta neutral';
+    }
+  } else {
+    deltaEl.textContent = '2022–2024 acumulado';
+    deltaEl.className = 'kpi-delta neutral';
+    margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
+    margenDeltaEl.className = 'kpi-delta neutral';
+  }
+
+  // Trend chart
+  if (year === 'all') {
+    updateChart(charts.trend, {
+      labels: MONTHS,
+      datasets: [
+        { label:'2022', data: DB['2022__'+cat].monthly, borderColor:C.indigo, backgroundColor:'rgba(99,102,241,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
+        { label:'2023', data: DB['2023__'+cat].monthly, borderColor:C.orange, backgroundColor:'rgba(245,158,11,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
+        { label:'2024', data: DB['2024__'+cat].monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.08)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:3 },
+      ]
+    });
+  } else {
+    updateChart(charts.trend, {
+      labels: MONTHS,
+      datasets: [{ label: year, data: d.monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.1)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:4 }]
+    });
+  }
+
+  // Canal donut
+  updateChart(charts.canal, {
+    labels: d.by_canal.map(x => x.canal),
+    datasets: [{ data: d.by_canal.map(x => x.ingresos), backgroundColor: [C.blue,C.teal,C.purple], borderWidth:0, hoverOffset:6 }]
+  });
+
+  // Cat bar
+  updateChart(charts.cat, {
+    labels: d.by_cat.map(x => x.categoria),
+    datasets: [{ label:'Ingresos', data: d.by_cat.map(x=>x.ingresos), backgroundColor: d.by_cat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:6, borderSkipped:false }]
+  });
+
+  // Margen bar
+  updateChart(charts.margen, {
+    labels: d.by_cat.map(x => x.categoria),
+    datasets: [{ label:'Margen %', data: d.by_cat.map(x=>x.margen), backgroundColor: d.by_cat.map(x => x.margen>=45?C.green:x.margen>=30?C.orange:C.blue), borderRadius:6, borderSkipped:false }]
+  });
+
+  // Anual
+  const anualData = cat === 'all'
+    ? [DB.anual['2022'], DB.anual['2023'], DB.anual['2024']]
+    : [DB['2022__'+cat].ingresos, DB['2023__'+cat].ingresos, DB['2024__'+cat].ingresos];
+  updateChart(charts.anual, {
+    labels: ['2022','2023','2024'],
+    datasets: [{ label:'Ingresos', data: anualData, backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }]
+  });
+
+  // Subcat horizontal
+  updateChart(charts.subcat, {
+    labels: d.by_subcat.map(x => x.subcategoria),
+    datasets: [{ label:'Ingresos', data: d.by_subcat.map(x=>x.ingresos), backgroundColor: d.by_subcat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:4, borderSkipped:false }]
+  });
+
+  // Region bars
+  const maxR = d.by_region[0]?.ingresos || 1;
+  const rColors = [C.blue,C.teal,C.purple,C.orange,C.green];
+  document.getElementById('rRegion').innerHTML = d.by_region.map((r,i) => `
+    <li class="hbar-item">
+      <div class="hbar-label"><span>${r.region}</span><span>${fmt(r.ingresos)} · ${fmtN(r.ordenes)} órd.</span></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${(r.ingresos/maxR*100).toFixed(1)}%;background:${rColors[i]}"></div></div>
+    </li>`).join('');
+
+  // Table
+  document.getElementById('tBody').innerHTML = d.by_cat.map(r => {
+    const lvl = r.margen >= 45 ? 'high' : r.margen >= 28 ? 'med' : 'low';
+    const lbl = r.margen >= 45 ? 'Alto' : r.margen >= 28 ? 'Medio' : 'Bajo';
+    return `<tr>
+      <td><strong>${r.categoria}</strong></td>
+      <td>${fmt(r.ingresos)}</td><td>${fmt(r.ganancia)}</td>
+      <td>${fmtN(r.ordenes)}</td><td>${r.margen}%</td>
+      <td><span class="pill ${lvl}">${lbl}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── FILTERS ───────────────────────────────────────────────────────────────────
+function applyFilters() {
+  const year = document.getElementById('fYear').value;
+  const cat  = document.getElementById('fCat').value;
+  const isFiltered = year !== 'all' || cat !== 'all';
+
+  // Style selects
+  document.getElementById('fYear').className = 'filter-group select' + (year !== 'all' ? ' active' : '');
+  document.getElementById('fCat').className  = 'filter-group select' + (cat  !== 'all' ? ' active' : '');
+
+  // Clear button
+  document.getElementById('btnClear').disabled = !isFiltered;
+
+  // Status label
+  const status = document.getElementById('filterStatus');
+  if (isFiltered) {
+    const parts = [];
+    if (year !== 'all') parts.push(year);
+    if (cat  !== 'all') parts.push(cat);
+    status.textContent = '🔍 Filtrado: ' + parts.join(' · ');
+    status.className = 'filter-status filtered';
+  } else {
+    status.textContent = 'Mostrando todos los datos';
+    status.className = 'filter-status';
+  }
+
+  const key = `${year}__${cat}`;
+  const d = DB[key];
+  if (d) render(d, year, cat);
+}
+
+function clearFilters() {
+  document.getElementById('fYear').value = 'all';
+  document.getElementById('fCat').value  = 'all';
+  applyFilters();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initCharts();
+  applyFilters();
+});
+</script>
+
+</body>
+</html>
