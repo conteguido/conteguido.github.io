@@ -1056,260 +1056,29 @@ function clearFilters() {
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  initCharts();
-  applyFilters();
-});
+// Charts initialized lazily when dashboard opens (canvas needs visible dimensions)
 </script>
 </div>
 
 <script>
 function showDash() {
-  document.getElementById('dash-overlay').classList.add('visible');
-  document.getElementById('dash-back-btn').classList.add('visible');
-  document.body.style.overflow = 'hidden';
-  // scroll dash to top
-  document.getElementById('dash-overlay').scrollTop = 0;
-  // init charts if first time
+  var overlay = document.getElementById("dash-overlay");
+  overlay.classList.add("visible");
+  document.getElementById("dash-back-btn").classList.add("visible");
+  document.body.style.overflow = "hidden";
+  overlay.scrollTop = 0;
   if (!window.__dashInited) {
     window.__dashInited = true;
-    setTimeout(() => {
-      if (typeof initCharts === 'function') {
-        initCharts();
-        applyFilters();
-      }
-    }, 50);
+    initCharts();
+    applyFilters();
   }
 }
 
 function hideDash() {
-  document.getElementById('dash-overlay').classList.remove('visible');
-  document.getElementById('dash-back-btn').classList.remove('visible');
-  document.body.style.overflow = '';
+  document.getElementById("dash-overlay").classList.remove("visible");
+  document.getElementById("dash-back-btn").classList.remove("visible");
+  document.body.style.overflow = "";
 }
-
-// Dashboard JS
-// ── DATOS ────────────────────────────────────────────────────────────────────
-const DB = {"all__all":{"ingresos":156471240,"ganancia":42757595,"ordenes":2400,"ticket":65196,"margen":27.3,"monthly":[10652910,11184195,13329225,13726045,16679215,18205450,17058745,14244475,12346860,12676210,8165265,8202645],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9},{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3},{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3},{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":72321140,"ordenes":1086},{"region":"Córdoba","ingresos":32124625,"ordenes":482},{"region":"Rosario","ingresos":21679640,"ordenes":357},{"region":"Mendoza","ingresos":18166300,"ordenes":280},{"region":"Tucumán","ingresos":12179535,"ordenes":195}],"by_canal":[{"canal":"Online","ingresos":67084955},{"canal":"Tienda Física","ingresos":58602425},{"canal":"App Móvil","ingresos":30783860}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Electrónica":{"ingresos":106510385,"ganancia":23329982,"ordenes":649,"ticket":164115,"margen":21.9,"monthly":[7178675,7932815,9328230,9459115,11614725,12748405,12084280,8974750,8218990,8869420,5117170,4983810],"by_cat":[{"categoria":"Electrónica","ingresos":106510385,"ganancia":23329982,"ordenes":649,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":50710755,"ordenes":304},{"region":"Córdoba","ingresos":21438140,"ordenes":131},{"region":"Rosario","ingresos":14107930,"ordenes":91},{"region":"Mendoza","ingresos":12343445,"ordenes":74},{"region":"Tucumán","ingresos":7910115,"ordenes":49}],"by_canal":[{"canal":"Online","ingresos":45260995},{"canal":"Tienda Física","ingresos":40344165},{"canal":"App Móvil","ingresos":20905225}],"by_subcat":[{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":22356220},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":21906790},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":21460230},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":20613195},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":20173950}]},"all__Ropa":{"ingresos":16834445,"ganancia":8123219,"ordenes":574,"ticket":29328,"margen":48.3,"monthly":[1049030,1303965,1520885,1310035,1688075,2226165,1425895,1517615,1543335,1215890,795125,1238430],"by_cat":[{"categoria":"Ropa","ingresos":16834445,"ganancia":8123219,"ordenes":574,"margen":48.3}],"by_region":[{"region":"Buenos Aires","ingresos":8405850,"ordenes":275},{"region":"Córdoba","ingresos":3435210,"ordenes":122},{"region":"Rosario","ingresos":2209860,"ordenes":74},{"region":"Mendoza","ingresos":1652805,"ordenes":64},{"region":"Tucumán","ingresos":1130720,"ordenes":39}],"by_canal":[{"canal":"Online","ingresos":7461995},{"canal":"Tienda Física","ingresos":5944330},{"canal":"App Móvil","ingresos":3428120}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":3770300},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":3439965},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":3257965},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":3193305},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":3172910}]},"all__Hogar":{"ingresos":27594795,"ganancia":9753365,"ordenes":597,"ticket":46222,"margen":35.3,"monthly":[2086370,1714130,2036440,2272110,2856415,2777165,2844610,3198560,2104925,2201210,1879135,1623725],"by_cat":[{"categoria":"Hogar","ingresos":27594795,"ganancia":9753365,"ordenes":597,"margen":35.3}],"by_region":[{"region":"Buenos Aires","ingresos":10780075,"ordenes":250},{"region":"Córdoba","ingresos":6140945,"ordenes":113},{"region":"Rosario","ingresos":4488385,"ordenes":100},{"region":"Mendoza","ingresos":3540050,"ordenes":78},{"region":"Tucumán","ingresos":2645340,"ordenes":56}],"by_canal":[{"canal":"Online","ingresos":12161500},{"canal":"Tienda Física","ingresos":10134790},{"canal":"App Móvil","ingresos":5298505}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":5982675},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":5950035},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":5499645},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":5200785},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":4961655}]},"all__Alimentos":{"ingresos":5531615,"ganancia":1551029,"ordenes":580,"ticket":9537,"margen":28.0,"monthly":[338835,233285,443670,684785,520000,453715,703960,553550,479610,389690,373835,356680],"by_cat":[{"categoria":"Alimentos","ingresos":5531615,"ganancia":1551029,"ordenes":580,"margen":28.0}],"by_region":[{"region":"Buenos Aires","ingresos":2424460,"ordenes":257},{"region":"Córdoba","ingresos":1110330,"ordenes":116},{"region":"Rosario","ingresos":873465,"ordenes":92},{"region":"Mendoza","ingresos":630000,"ordenes":64},{"region":"Tucumán","ingresos":493360,"ordenes":51}],"by_canal":[{"canal":"Online","ingresos":2200465},{"canal":"Tienda Física","ingresos":2179140},{"canal":"App Móvil","ingresos":1152010}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":1270210},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":1092635},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":1072420},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":1072295},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":1024055}]},"2022__all":{"ingresos":54477165,"ganancia":14776685,"ordenes":800,"ticket":68096,"margen":27.1,"monthly":[3702625,3572210,4975885,5073925,5415260,5983540,7230955,4422665,4132165,4323130,2922715,2722090],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0},{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0},{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9},{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":24310800,"ordenes":346},{"region":"Córdoba","ingresos":11655765,"ordenes":175},{"region":"Rosario","ingresos":8330455,"ordenes":117},{"region":"Mendoza","ingresos":6475165,"ordenes":95},{"region":"Tucumán","ingresos":3704980,"ordenes":67}],"by_canal":[{"canal":"Online","ingresos":22657835},{"canal":"Tienda Física","ingresos":19775075},{"canal":"App Móvil","ingresos":12044255}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Electrónica":{"ingresos":38196615,"ganancia":8401897,"ordenes":231,"ticket":165353,"margen":22.0,"monthly":[2400965,2587425,3660145,3970465,3990265,4004930,5819865,2460185,2348775,3346025,2070330,1537240],"by_cat":[{"categoria":"Electrónica","ingresos":38196615,"ganancia":8401897,"ordenes":231,"margen":22.0}],"by_region":[{"region":"Buenos Aires","ingresos":17642255,"ordenes":101},{"region":"Córdoba","ingresos":7737365,"ordenes":47},{"region":"Rosario","ingresos":6033045,"ordenes":34},{"region":"Mendoza","ingresos":4511910,"ordenes":30},{"region":"Tucumán","ingresos":2272040,"ordenes":19}],"by_canal":[{"canal":"Online","ingresos":15753760},{"canal":"Tienda Física","ingresos":13878945},{"canal":"App Móvil","ingresos":8563910}],"by_subcat":[{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":9371120},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":8712805},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7644325},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6307765},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":6160600}]},"2022__Ropa":{"ingresos":5537895,"ganancia":2654415,"ordenes":181,"ticket":30596,"margen":47.9,"monthly":[440375,478325,500645,538710,412040,650070,391125,590645,470710,384845,257595,422810],"by_cat":[{"categoria":"Ropa","ingresos":5537895,"ganancia":2654415,"ordenes":181,"margen":47.9}],"by_region":[{"region":"Buenos Aires","ingresos":2398885,"ordenes":72},{"region":"Córdoba","ingresos":1444610,"ordenes":45},{"region":"Rosario","ingresos":718510,"ordenes":28},{"region":"Mendoza","ingresos":616875,"ordenes":25},{"region":"Tucumán","ingresos":359015,"ordenes":11}],"by_canal":[{"canal":"Online","ingresos":2215300},{"canal":"Tienda Física","ingresos":2067675},{"canal":"App Móvil","ingresos":1254920}],"by_subcat":[{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1314790},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1120125},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1059690},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1048565},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":994725}]},"2022__Hogar":{"ingresos":8862055,"ganancia":3191118,"ordenes":184,"ticket":48163,"margen":36.0,"monthly":[758415,453250,626915,312460,880305,1123980,803690,1158785,1149560,479425,461665,653605],"by_cat":[{"categoria":"Hogar","ingresos":8862055,"ganancia":3191118,"ordenes":184,"margen":36.0}],"by_region":[{"region":"Buenos Aires","ingresos":3442540,"ordenes":82},{"region":"Córdoba","ingresos":2059170,"ordenes":34},{"region":"Rosario","ingresos":1316580,"ordenes":28},{"region":"Mendoza","ingresos":1143335,"ordenes":20},{"region":"Tucumán","ingresos":900430,"ordenes":20}],"by_canal":[{"canal":"Online","ingresos":3938905},{"canal":"Tienda Física","ingresos":3089545},{"canal":"App Móvil","ingresos":1833605}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2088975},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1895220},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1876855},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1650945},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1350060}]},"2022__Alimentos":{"ingresos":1880600,"ganancia":529255,"ordenes":204,"ticket":9219,"margen":28.1,"monthly":[102870,53210,188180,252290,132650,204560,216275,213050,163120,112835,133125,108435],"by_cat":[{"categoria":"Alimentos","ingresos":1880600,"ganancia":529255,"ordenes":204,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":827120,"ordenes":91},{"region":"Córdoba","ingresos":414620,"ordenes":49},{"region":"Rosario","ingresos":262320,"ordenes":27},{"region":"Mendoza","ingresos":203045,"ordenes":20},{"region":"Tucumán","ingresos":173495,"ordenes":17}],"by_canal":[{"canal":"Online","ingresos":749870},{"canal":"Tienda Física","ingresos":738910},{"canal":"App Móvil","ingresos":391820}],"by_subcat":[{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":472830},{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":425350},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":399780},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":342060},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":240580}]},"2023__all":{"ingresos":50488225,"ganancia":13882950,"ordenes":800,"ticket":63110,"margen":27.5,"monthly":[4099390,3301110,4115665,4248960,5766095,6087470,4353000,4706160,3865090,4313875,2898875,2732535],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8},{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2},{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2},{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":23423685,"ordenes":378},{"region":"Córdoba","ingresos":9619790,"ordenes":152},{"region":"Rosario","ingresos":6773535,"ordenes":120},{"region":"Mendoza","ingresos":6134470,"ordenes":85},{"region":"Tucumán","ingresos":4536745,"ordenes":65}],"by_canal":[{"canal":"Online","ingresos":22683365},{"canal":"Tienda Física","ingresos":18691940},{"canal":"App Móvil","ingresos":9112920}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Electrónica":{"ingresos":33633225,"ganancia":7347114,"ordenes":203,"ticket":165681,"margen":21.8,"monthly":[2962285,2229350,2757595,3118885,4090315,4141950,2410100,3117065,2631800,2851315,1833985,1488580],"by_cat":[{"categoria":"Electrónica","ingresos":33633225,"ganancia":7347114,"ordenes":203,"margen":21.8}],"by_region":[{"region":"Buenos Aires","ingresos":16013860,"ordenes":102},{"region":"Córdoba","ingresos":6021180,"ordenes":36},{"region":"Mendoza","ingresos":4266470,"ordenes":21},{"region":"Rosario","ingresos":4253545,"ordenes":29},{"region":"Tucumán","ingresos":3078170,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":15141330},{"canal":"Tienda Física","ingresos":12675055},{"canal":"App Móvil","ingresos":5816840}],"by_subcat":[{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7798640},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7219190},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":7105740},{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":6423550},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5086105}]},"2023__Ropa":{"ingresos":5632695,"ganancia":2716482,"ordenes":201,"ticket":28023,"margen":48.2,"monthly":[279405,564825,530755,345985,452820,787525,565105,453650,430845,407065,237975,576740],"by_cat":[{"categoria":"Ropa","ingresos":5632695,"ganancia":2716482,"ordenes":201,"margen":48.2}],"by_region":[{"region":"Buenos Aires","ingresos":2919665,"ordenes":102},{"region":"Córdoba","ingresos":1100710,"ordenes":40},{"region":"Rosario","ingresos":615820,"ordenes":21},{"region":"Tucumán","ingresos":516505,"ordenes":16},{"region":"Mendoza","ingresos":479995,"ordenes":22}],"by_canal":[{"canal":"Online","ingresos":2422540},{"canal":"Tienda Física","ingresos":2090965},{"canal":"App Móvil","ingresos":1119190}],"by_subcat":[{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1577265},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1051945},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1037300},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1013825},{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":952360}]},"2023__Hogar":{"ingresos":9395190,"ganancia":3306474,"ordenes":211,"ticket":44527,"margen":35.2,"monthly":[762915,414515,740810,521395,1000510,1019400,1126095,971980,659085,933330,692060,553095],"by_cat":[{"categoria":"Hogar","ingresos":9395190,"ganancia":3306474,"ordenes":211,"margen":35.2}],"by_region":[{"region":"Buenos Aires","ingresos":3635120,"ordenes":88},{"region":"Córdoba","ingresos":2169985,"ordenes":43},{"region":"Rosario","ingresos":1536835,"ordenes":33},{"region":"Mendoza","ingresos":1271235,"ordenes":29},{"region":"Tucumán","ingresos":782015,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":4396600},{"canal":"Tienda Física","ingresos":3242685},{"canal":"App Móvil","ingresos":1755905}],"by_subcat":[{"subcategoria":"Decoración","categoria":"Hogar","ingresos":2031140},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1995320},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":1970765},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1739190},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1658775}]},"2023__Alimentos":{"ingresos":1827115,"ganancia":512880,"ordenes":185,"ticket":9876,"margen":28.1,"monthly":[94785,92420,86505,262695,222450,138595,251700,163465,143360,122165,134855,114120],"by_cat":[{"categoria":"Alimentos","ingresos":1827115,"ganancia":512880,"ordenes":185,"margen":28.1}],"by_region":[{"region":"Buenos Aires","ingresos":855040,"ordenes":86},{"region":"Rosario","ingresos":367335,"ordenes":37},{"region":"Córdoba","ingresos":327915,"ordenes":33},{"region":"Tucumán","ingresos":160055,"ordenes":16},{"region":"Mendoza","ingresos":116770,"ordenes":13}],"by_canal":[{"canal":"Online","ingresos":722895},{"canal":"Tienda Física","ingresos":683235},{"canal":"App Móvil","ingresos":420985}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":442725},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":437705},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":365540},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":335405},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":245740}]},"2024__all":{"ingresos":51505850,"ganancia":14097961,"ordenes":800,"ticket":64382,"margen":27.4,"monthly":[2850895,4310875,4237675,4403160,5497860,6134440,5474790,5115650,4349605,4039205,2343675,2748020],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9},{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9},{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6},{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":24586655,"ordenes":362},{"region":"Córdoba","ingresos":10849070,"ordenes":155},{"region":"Rosario","ingresos":6575650,"ordenes":120},{"region":"Mendoza","ingresos":5556665,"ordenes":100},{"region":"Tucumán","ingresos":3937810,"ordenes":63}],"by_canal":[{"canal":"Online","ingresos":21743755},{"canal":"Tienda Física","ingresos":20135410},{"canal":"App Móvil","ingresos":9626685}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725},{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Electrónica":{"ingresos":34680545,"ganancia":7580970,"ordenes":215,"ticket":161305,"margen":21.9,"monthly":[1815425,3116040,2910490,2369765,3534145,4601525,3854315,3397500,3238415,2672080,1212855,1957990],"by_cat":[{"categoria":"Electrónica","ingresos":34680545,"ganancia":7580970,"ordenes":215,"margen":21.9}],"by_region":[{"region":"Buenos Aires","ingresos":17054640,"ordenes":101},{"region":"Córdoba","ingresos":7679595,"ordenes":48},{"region":"Rosario","ingresos":3821340,"ordenes":28},{"region":"Mendoza","ingresos":3565065,"ordenes":23},{"region":"Tucumán","ingresos":2559905,"ordenes":15}],"by_canal":[{"canal":"Online","ingresos":14365905},{"canal":"Tienda Física","ingresos":13790165},{"canal":"App Móvil","ingresos":6524475}],"by_subcat":[{"subcategoria":"Auriculares","categoria":"Electrónica","ingresos":7881880},{"subcategoria":"Laptops","categoria":"Electrónica","ingresos":7500990},{"subcategoria":"Smart TV","categoria":"Electrónica","ingresos":7043275},{"subcategoria":"Tablets","categoria":"Electrónica","ingresos":6537675},{"subcategoria":"Smartphones","categoria":"Electrónica","ingresos":5716725}]},"2024__Ropa":{"ingresos":5663855,"ganancia":2752323,"ordenes":192,"ticket":29499,"margen":48.6,"monthly":[329250,260815,489485,425340,823215,788570,469665,473320,641780,423980,299555,238880],"by_cat":[{"categoria":"Ropa","ingresos":5663855,"ganancia":2752323,"ordenes":192,"margen":48.6}],"by_region":[{"region":"Buenos Aires","ingresos":3087300,"ordenes":101},{"region":"Córdoba","ingresos":889890,"ordenes":37},{"region":"Rosario","ingresos":875530,"ordenes":25},{"region":"Mendoza","ingresos":555935,"ordenes":17},{"region":"Tucumán","ingresos":255200,"ordenes":12}],"by_canal":[{"canal":"Online","ingresos":2824155},{"canal":"Tienda Física","ingresos":1785690},{"canal":"App Móvil","ingresos":1054010}],"by_subcat":[{"subcategoria":"Accesorios","categoria":"Ropa","ingresos":1171985},{"subcategoria":"Remeras","categoria":"Ropa","ingresos":1146635},{"subcategoria":"Zapatillas","categoria":"Ropa","ingresos":1133345},{"subcategoria":"Camperas","categoria":"Ropa","ingresos":1124015},{"subcategoria":"Pantalones","categoria":"Ropa","ingresos":1087875}]},"2024__Hogar":{"ingresos":9337550,"ganancia":3255773,"ordenes":202,"ticket":46225,"margen":34.9,"monthly":[565040,846365,668715,1438255,975600,633785,914825,1067795,296280,788455,725410,417025],"by_cat":[{"categoria":"Hogar","ingresos":9337550,"ganancia":3255773,"ordenes":202,"margen":34.9}],"by_region":[{"region":"Buenos Aires","ingresos":3702415,"ordenes":80},{"region":"Córdoba","ingresos":1911790,"ordenes":36},{"region":"Rosario","ingresos":1634970,"ordenes":39},{"region":"Mendoza","ingresos":1125480,"ordenes":29},{"region":"Tucumán","ingresos":962895,"ordenes":18}],"by_canal":[{"canal":"Online","ingresos":3825995},{"canal":"Tienda Física","ingresos":3802560},{"canal":"App Móvil","ingresos":1708995}],"by_subcat":[{"subcategoria":"Jardín","categoria":"Hogar","ingresos":2102415},{"subcategoria":"Muebles","categoria":"Hogar","ingresos":1945650},{"subcategoria":"Decoración","categoria":"Hogar","ingresos":1862560},{"subcategoria":"Cocina","categoria":"Hogar","ingresos":1810650},{"subcategoria":"Electrodomésticos","categoria":"Hogar","ingresos":1616275}]},"2024__Alimentos":{"ingresos":1823900,"ganancia":508895,"ordenes":191,"ticket":9549,"margen":27.9,"monthly":[141180,87655,168985,169800,164900,110560,235985,177035,173130,154690,105855,134125],"by_cat":[{"categoria":"Alimentos","ingresos":1823900,"ganancia":508895,"ordenes":191,"margen":27.9}],"by_region":[{"region":"Buenos Aires","ingresos":742300,"ordenes":80},{"region":"Córdoba","ingresos":367795,"ordenes":34},{"region":"Mendoza","ingresos":310185,"ordenes":31},{"region":"Rosario","ingresos":243810,"ordenes":28},{"region":"Tucumán","ingresos":159810,"ordenes":18}],"by_canal":[{"canal":"Tienda Física","ingresos":756995},{"canal":"Online","ingresos":727700},{"canal":"App Móvil","ingresos":339205}],"by_subcat":[{"subcategoria":"Snacks","categoria":"Alimentos","ingresos":402135},{"subcategoria":"Frescos","categoria":"Alimentos","ingresos":394010},{"subcategoria":"Lácteos","categoria":"Alimentos","ingresos":385035},{"subcategoria":"Panadería","categoria":"Alimentos","ingresos":337235},{"subcategoria":"Bebidas","categoria":"Alimentos","ingresos":305485}]},"anual":{"2022":54477165,"2023":50488225,"2024":51505850}};
-
-// ── UTILS ─────────────────────────────────────────────────────────────────────
-const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const C = { blue:'#2e86de', green:'#10b981', orange:'#f59e0b', purple:'#8b5cf6', teal:'#06b6d4', indigo:'#6366f1', pink:'#ec4899', red:'#ef4444' };
-const CAT_C = { 'Electrónica': C.blue, 'Hogar': C.teal, 'Ropa': C.purple, 'Alimentos': C.orange };
-
-function fmt(n) {
-  if (n >= 1e9) return '$' + (n/1e9).toFixed(1) + 'B';
-  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
-  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
-  return '$' + n.toFixed(0);
-}
-function fmtN(n) { return n.toLocaleString('es-AR'); }
-
-// ── CHARTS ────────────────────────────────────────────────────────────────────
-const charts = {};
-const opts = { responsive: true, maintainAspectRatio: false, animation: { duration: 300 } };
-
-function initCharts() {
-  // Trend
-  charts.trend = new Chart(document.getElementById('cTrend'), {
-    type: 'line',
-    data: { labels: MONTHS, datasets: [] },
-    options: { ...opts, plugins: { legend: { position:'top', labels:{ boxWidth:12, font:{size:10} } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw)}` } } },
-      scales: { y: { ticks:{callback:v=>fmt(v),font:{size:10}}, grid:{color:'#f1f5f9'} }, x: { ticks:{font:{size:10}}, grid:{display:false} } } }
-  });
-  // Canal (donut)
-  charts.canal = new Chart(document.getElementById('cCanal'), {
-    type: 'doughnut',
-    data: { labels: [], datasets: [{ data: [], backgroundColor: [C.blue, C.teal, C.purple], borderWidth:0, hoverOffset:6 }] },
-    options: { ...opts, cutout:'62%', plugins: { legend:{ position:'bottom', labels:{ boxWidth:12, font:{size:10}, padding:14 } }, tooltip:{ callbacks:{ label: c => ` ${c.label}: ${fmt(c.raw)}` } } } }
-  });
-  // Categoría bar
-  charts.cat = new Chart(document.getElementById('cCat'), {
-    type: 'bar',
-    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
-    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
-      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
-  });
-  // Margen bar
-  charts.margen = new Chart(document.getElementById('cMargen'), {
-    type: 'bar',
-    data: { labels: [], datasets: [{ label:'Margen %', data:[], backgroundColor:[], borderRadius:6, borderSkipped:false }] },
-    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw}%`}} },
-      scales: { y:{ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f1f5f9'},max:60}, x:{ticks:{font:{size:10}},grid:{display:false}} } }
-  });
-  // Anual bar
-  charts.anual = new Chart(document.getElementById('cAnual'), {
-    type: 'bar',
-    data: { labels: ['2022','2023','2024'], datasets: [{ label:'Ingresos', data:[], backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }] },
-    options: { ...opts, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
-      scales: { y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#f1f5f9'}}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
-  });
-  // Subcat horizontal bar
-  charts.subcat = new Chart(document.getElementById('cSubcat'), {
-    type: 'bar',
-    data: { labels: [], datasets: [{ label:'Ingresos', data:[], backgroundColor:[], borderRadius:4, borderSkipped:false }] },
-    options: { ...opts, indexAxis:'y', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw)}`}} },
-      scales: { x:{ticks:{callback:v=>fmt(v),font:{size:9}},grid:{color:'#f1f5f9'}}, y:{ticks:{font:{size:9}},grid:{display:false}} } }
-  });
-}
-
-function updateChart(ch, data) {
-  Object.assign(ch.data, data);
-  ch.update();
-}
-
-// ── RENDER ────────────────────────────────────────────────────────────────────
-function render(d, year, cat) {
-  // KPIs
-  document.getElementById('kIngresos').textContent = fmt(d.ingresos);
-  document.getElementById('kGanancia').textContent = fmt(d.ganancia);
-  document.getElementById('kMargen').textContent = d.margen + '%';
-  document.getElementById('kOrdenes').textContent = fmtN(d.ordenes);
-  document.getElementById('kTicket').textContent = fmt(d.ticket);
-
-  // Delta vs año anterior (only when a single year is selected)
-  const deltaEl = document.getElementById('kIngDelta');
-  const margenDeltaEl = document.getElementById('kMargenDelta');
-  if (year !== 'all') {
-    const prev = year == 2023 ? '2022' : year == 2024 ? '2023' : null;
-    if (prev) {
-      const prevKey = `${prev}__${cat}`;
-      const prevD = DB[prevKey];
-      if (prevD) {
-        const pct = ((d.ingresos - prevD.ingresos) / prevD.ingresos * 100).toFixed(1);
-        const up = pct >= 0;
-        deltaEl.textContent = (up ? '↑ +' : '↓ ') + pct + '% vs ' + prev;
-        deltaEl.className = 'kpi-delta ' + (up ? 'up' : 'down');
-        margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
-        margenDeltaEl.className = 'kpi-delta neutral';
-      }
-    } else {
-      deltaEl.textContent = 'Año base';
-      deltaEl.className = 'kpi-delta neutral';
-      margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
-      margenDeltaEl.className = 'kpi-delta neutral';
-    }
-  } else {
-    deltaEl.textContent = '2022–2024 acumulado';
-    deltaEl.className = 'kpi-delta neutral';
-    margenDeltaEl.textContent = 'Margen: ' + d.margen + '%';
-    margenDeltaEl.className = 'kpi-delta neutral';
-  }
-
-  // Trend chart
-  if (year === 'all') {
-    updateChart(charts.trend, {
-      labels: MONTHS,
-      datasets: [
-        { label:'2022', data: DB['2022__'+cat].monthly, borderColor:C.indigo, backgroundColor:'rgba(99,102,241,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
-        { label:'2023', data: DB['2023__'+cat].monthly, borderColor:C.orange, backgroundColor:'rgba(245,158,11,0.06)', borderWidth:2, tension:0.4, fill:false, pointRadius:3 },
-        { label:'2024', data: DB['2024__'+cat].monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.08)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:3 },
-      ]
-    });
-  } else {
-    updateChart(charts.trend, {
-      labels: MONTHS,
-      datasets: [{ label: year, data: d.monthly, borderColor:C.blue, backgroundColor:'rgba(46,134,222,0.1)', borderWidth:2.5, tension:0.4, fill:true, pointRadius:4 }]
-    });
-  }
-
-  // Canal donut
-  updateChart(charts.canal, {
-    labels: d.by_canal.map(x => x.canal),
-    datasets: [{ data: d.by_canal.map(x => x.ingresos), backgroundColor: [C.blue,C.teal,C.purple], borderWidth:0, hoverOffset:6 }]
-  });
-
-  // Cat bar
-  updateChart(charts.cat, {
-    labels: d.by_cat.map(x => x.categoria),
-    datasets: [{ label:'Ingresos', data: d.by_cat.map(x=>x.ingresos), backgroundColor: d.by_cat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:6, borderSkipped:false }]
-  });
-
-  // Margen bar
-  updateChart(charts.margen, {
-    labels: d.by_cat.map(x => x.categoria),
-    datasets: [{ label:'Margen %', data: d.by_cat.map(x=>x.margen), backgroundColor: d.by_cat.map(x => x.margen>=45?C.green:x.margen>=30?C.orange:C.blue), borderRadius:6, borderSkipped:false }]
-  });
-
-  // Anual
-  const anualData = cat === 'all'
-    ? [DB.anual['2022'], DB.anual['2023'], DB.anual['2024']]
-    : [DB['2022__'+cat].ingresos, DB['2023__'+cat].ingresos, DB['2024__'+cat].ingresos];
-  updateChart(charts.anual, {
-    labels: ['2022','2023','2024'],
-    datasets: [{ label:'Ingresos', data: anualData, backgroundColor:[C.indigo,C.orange,C.blue], borderRadius:8, borderSkipped:false }]
-  });
-
-  // Subcat horizontal
-  updateChart(charts.subcat, {
-    labels: d.by_subcat.map(x => x.subcategoria),
-    datasets: [{ label:'Ingresos', data: d.by_subcat.map(x=>x.ingresos), backgroundColor: d.by_subcat.map(x=>CAT_C[x.categoria]||C.blue), borderRadius:4, borderSkipped:false }]
-  });
-
-  // Region bars
-  const maxR = d.by_region[0]?.ingresos || 1;
-  const rColors = [C.blue,C.teal,C.purple,C.orange,C.green];
-  document.getElementById('rRegion').innerHTML = d.by_region.map((r,i) => `
-    <li class="hbar-item">
-      <div class="hbar-label"><span>${r.region}</span><span>${fmt(r.ingresos)} · ${fmtN(r.ordenes)} órd.</span></div>
-      <div class="hbar-track"><div class="hbar-fill" style="width:${(r.ingresos/maxR*100).toFixed(1)}%;background:${rColors[i]}"></div></div>
-    </li>`).join('');
-
-  // Table
-  document.getElementById('tBody').innerHTML = d.by_cat.map(r => {
-    const lvl = r.margen >= 45 ? 'high' : r.margen >= 28 ? 'med' : 'low';
-    const lbl = r.margen >= 45 ? 'Alto' : r.margen >= 28 ? 'Medio' : 'Bajo';
-    return `<tr>
-      <td><strong>${r.categoria}</strong></td>
-      <td>${fmt(r.ingresos)}</td><td>${fmt(r.ganancia)}</td>
-      <td>${fmtN(r.ordenes)}</td><td>${r.margen}%</td>
-      <td><span class="pill ${lvl}">${lbl}</span></td>
-    </tr>`;
-  }).join('');
-}
-
-// ── FILTERS ───────────────────────────────────────────────────────────────────
-function applyFilters() {
-  const year = document.getElementById('fYear').value;
-  const cat  = document.getElementById('fCat').value;
-  const isFiltered = year !== 'all' || cat !== 'all';
-
-  // Style selects
-  document.getElementById('fYear').className = 'filter-group select' + (year !== 'all' ? ' active' : '');
-  document.getElementById('fCat').className  = 'filter-group select' + (cat  !== 'all' ? ' active' : '');
-
-  // Clear button
-  document.getElementById('btnClear').disabled = !isFiltered;
-
-  // Status label
-  const status = document.getElementById('filterStatus');
-  if (isFiltered) {
-    const parts = [];
-    if (year !== 'all') parts.push(year);
-    if (cat  !== 'all') parts.push(cat);
-    status.textContent = '🔍 Filtrado: ' + parts.join(' · ');
-    status.className = 'filter-status filtered';
-  } else {
-    status.textContent = 'Mostrando todos los datos';
-    status.className = 'filter-status';
-  }
-
-  const key = `${year}__${cat}`;
-  const d = DB[key];
-  if (d) render(d, year, cat);
-}
-
-function clearFilters() {
-  document.getElementById('fYear').value = 'all';
-  document.getElementById('fCat').value  = 'all';
-  applyFilters();
-}
-
-// ── INIT ──────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  initCharts();
-  applyFilters();
-});
 </script>
 
 </body>
